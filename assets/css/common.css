@@ -19,11 +19,11 @@
   --ac-navy: #051c2c;          /* 通知栏/页脚深蓝 */
   --ac-navy-2: #0d2438;        /* 深蓝次级（渐变过渡用） */
   --ac-navy-soft: #12293f;     /* 深蓝 hover */
-  --ac-ink: #1a2230;           /* 主文字 */
-  --ac-slate: #5c6b7f;         /* 次级文字 */
-  --ac-mist: #f2f4f7;          /* 浅灰底 */
-  --ac-line: #e3e7ee;          /* 边框 */
-  --ac-white: #fffdfb;         /* 暖白（避免纯白） */
+  --ac-ink: #1a2230;           /* 主文字：白底 15.96 */
+  --ac-slate: #4f5866;         /* 次级文字：白底 7.19 / mist 6.35 / soft 6.50（原 #5c6b7f 仅 5.36 / 4.93 / 4.91） */
+  --ac-mist: #f2f4f7;          /* 浅灰底：对白底 1.13。不可再加深——橙字铺它需 ≥4.5，#eef1f5 会掉到 4.42 */
+  --ac-line: #d5dbe3;          /* 边框：白底 1.39（原 #e3e7ee 仅 1.22，卡片轮廓不可辨） */
+  --ac-white: #ffffff;         /* 页面底：原暖白 #fffdfb 与 CSS 里 49 处字面量 #fff 并存，三白同屏显脏 */
   --ac-gold: #ab7d08;          /* 星级：白底 3.70（图形门槛 3.0）、深蓝底 4.69 */
   /* 成功色当前无引用；警示红改为 #c93b3b —— 白字角标需 ≥4.5（原 #d64545 仅 4.38） */
   --ac-green: #2fa15c;         /* 成功/在售 */
@@ -34,7 +34,7 @@
   --ac-danger-inv: #ffb3a4;    /* 深蓝底上的错误文字 */
   --ac-danger-inv-line: #ff8d78; /* 深蓝底上的错误边框/焦点环基色 */
   --ac-danger-inv-ring: rgba(255, 141, 120, .24);
-  --ac-danger-soft-bg: #fff7f7; /* 失败态底色：只承载 --ac-ink（15.13）与 --ac-slate（5.15），均 AA */
+  --ac-danger-soft-bg: #fff7f7; /* 失败态底色：只承载 --ac-ink（15.13）与 --ac-slate（6.81），均 AA */
   /* Archivo → Aldrich  */
   --font-display: "Aldrich", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-body: "Aldrich", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -954,7 +954,7 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 }
 .form-check-line input { margin-top: .2rem; accent-color: var(--ac-beacon-text); }
 
-/* 校验失败态：品牌红 --ac-red 铺暖白 4.96、铺最浅的 --ac-mist 也有 4.57（文字 AA ≥4.5），错误文案进
+/* 校验失败态：品牌红 --ac-red 铺页面白 5.03、铺最浅的 --ac-mist 也有 4.57（文字 AA ≥4.5），错误文案进
    aria-describedby，键盘与读屏都能定位到「哪一栏、为什么」。 */
 .form-control.is-invalid,
 .form-select.is-invalid,
